@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 42% 6%;
+    --foreground: 220 67% 96%;
+    --card: 223 38% 11%;
+    --card-foreground: 220 67% 96%;
+    --popover: 223 38% 11%;
+    --popover-foreground: 220 67% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 60% 6%;
+    --secondary: 222 33% 15%;
+    --secondary-foreground: 220 67% 96%;
+    --muted: 222 33% 15%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 221 35% 16%;
+    --accent-foreground: 220 67% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 33% 18%;
+    --input: 220 33% 18%;
+    --ring: 217 91% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 262 83% 68%;
+    --radius: 0.75rem;
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 223 38% 11%;
+    --sidebar-foreground: 220 67% 96%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 60% 6%;
+    --sidebar-accent: 221 35% 16%;
+    --sidebar-accent-foreground: 220 67% 96%;
+    --sidebar-border: 220 33% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 42% 6%;
+    --foreground: 220 67% 96%;
+    --card: 223 38% 11%;
+    --card-foreground: 220 67% 96%;
+    --popover: 223 38% 11%;
+    --popover-foreground: 220 67% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 60% 6%;
+    --secondary: 222 33% 15%;
+    --secondary-foreground: 220 67% 96%;
+    --muted: 222 33% 15%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 221 35% 16%;
+    --accent-foreground: 220 67% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 33% 18%;
+    --input: 220 33% 18%;
+    --ring: 217 91% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 262 83% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+}

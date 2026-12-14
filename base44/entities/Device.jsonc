@@ -1,0 +1,139 @@
+{
+  "name": "Device",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "hostname": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "agent_token": {
+      "type": "string"
+    },
+    "agent_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    },
+    "cpu_percent": {
+      "type": "number"
+    },
+    "memory_percent": {
+      "type": "number"
+    },
+    "memory_used_mb": {
+      "type": "number"
+    },
+    "memory_total_mb": {
+      "type": "number"
+    },
+    "process_count": {
+      "type": "number"
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "wifi_ssid": {
+      "type": "string"
+    },
+    "wifi_connected": {
+      "type": "boolean"
+    },
+    "screen_file_uri": {
+      "type": "string"
+    },
+    "screen_at": {
+      "type": "string"
+    },
+    "screen_live_until": {
+      "type": "string"
+    },
+    "screen_error": {
+      "type": "string"
+    },
+    "screen_error_at": {
+      "type": "string"
+    },
+    "agent_error": {
+      "type": "string"
+    },
+    "agent_error_at": {
+      "type": "string"
+    },
+    "last_seen": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
