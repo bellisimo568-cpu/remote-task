@@ -27,7 +27,8 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          npm install @capacitor/core@latest \
+          npm install --no-save --legacy-peer-deps \
+            @capacitor/core@latest \
             @capacitor/cli@latest \
             @capacitor/android@latest
 
